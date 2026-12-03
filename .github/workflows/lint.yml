@@ -24,3 +24,19 @@ jobs:
       contents: read         # Only needed for private repos. Needed to clone the repo.
       actions: read          # Only needed for private repos. Needed for upload-sarif to read workflow run info.
     uses: ./.github/workflows/reusable-workflow-lint.yml
+
+  # Kept out of the reusable lint workflow because consuming repos may not have a lockfile.
+  lockfile:
+    name: Verify actions lockfile
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read # Only needed for private repos. Needed to clone the repo.
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify actions lockfile
+        uses: github/gh-actions-lock@verify/v0.5.1

@@ -35,13 +35,13 @@ jobs:
       url: "https://wordpress.org/plugins/${{ inputs.plugin }}/"
     steps:
       - name: Populate Changelog
-        uses: johnbillion/action-changelog@ba56c7f70bde50ad068cc439d7081529067fe739 # 1.0.0
+        uses: johnbillion/action-changelog@1.0.0
         id: changelog
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
@@ -65,7 +65,7 @@ jobs:
           svn --version
 
       - name: WordPress Plugin Deploy
-        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
+        uses: 10up/action-wordpress-plugin-asset-update@2.2.0
         env:
           README_NAME: ${{ inputs.readme }}
           IGNORE_OTHER_FILES: true
