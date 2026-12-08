@@ -100,7 +100,7 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        persist-credentials: true
+        persist-credentials: false
 
     - name: Download assets
       if: ${{ inputs.node }}
@@ -120,7 +120,11 @@ jobs:
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         git checkout -b "release-${VERSION}"
         git commit -m "Release ${VERSION}"
+        # The credential helper reads GH_TOKEN, so only steps that set it can push.
+        gh auth setup-git
         git push origin -f "release-${VERSION}"
+      env:
+        GH_TOKEN: ${{ github.token }}
 
     - name: Tag
       if: ${{ inputs.tag }}
@@ -128,6 +132,8 @@ jobs:
         echo "Releasing version ${VERSION} ..."
         git tag "${VERSION}"
         git push --tags
+      env:
+        GH_TOKEN: ${{ github.token }}
 
     - name: Create release
       if: ${{ inputs.tag }}
