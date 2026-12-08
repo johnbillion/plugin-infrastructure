@@ -16,21 +16,28 @@ on:
 permissions: {}
 
 jobs:
+  # Third-party build code runs in this job, so it only gets a read-only token.
   build:
-    name: Release
+    name: Build
     runs-on: ubuntu-24.04
     cache-mode: none
     permissions:
-      contents: write # Required to push release branch and tags
+      contents: read # Required to clone the repo
     timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        persist-credentials: true
+        persist-credentials: false
 
     - name: Setup version
-      run: echo VERSION="$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+      id: version
+      run: | #shell
+        VERSION="$(node -p "require('./package.json').version")"
+        echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+        echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
     - name: Check for open issues in the milestone
       run: | #shell
@@ -67,9 +74,44 @@ jobs:
 
     - name: Build Assets
       if: ${{ inputs.node }}
-      run: | #shell
-        npm run build
-        git add -f assets/*
+      run: npm run build
+
+    - name: Upload assets
+      if: ${{ inputs.node }}
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: assets
+        path: assets/
+        if-no-files-found: error
+        retention-days: 1
+
+  # No third-party code runs in this job. It only commits the built assets and pushes.
+  release:
+    name: Release
+    needs: build
+    runs-on: ubuntu-24.04
+    cache-mode: none
+    permissions:
+      contents: write # Required to push release branch and tags
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: true
+
+    - name: Download assets
+      if: ${{ inputs.node }}
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: assets
+        path: assets/
+
+    - name: Add assets
+      if: ${{ inputs.node }}
+      run: git add -f assets/*
 
     - name: Commit
       run: | #shell
