@@ -45,8 +45,7 @@ jobs:
     permissions:
       id-token: write       # Required for creating an OIDC token for build provenance attestation
       attestations: write   # Required to store the build provenance attestation
-      contents: write       # Required to push the new branch
-      pull-requests: write  # Required to create the pull request
+      contents: read        # Required to clone the repo and read releases for the changelog
     timeout-minutes: 70
     outputs:
       zip-path: ${{ steps.deploy.outputs.zip-path }}
