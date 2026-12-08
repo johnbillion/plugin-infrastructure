@@ -55,13 +55,13 @@ jobs:
     steps:
 
     - name: Populate Changelog
-      uses: johnbillion/action-changelog@ba56c7f70bde50ad068cc439d7081529067fe739 # 1.0.0
+      uses: johnbillion/action-changelog@1.0.0
       id: changelog
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Checkout repository
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         ref: ${{ inputs.version }}
         persist-credentials: false
@@ -89,7 +89,7 @@ jobs:
         svn --version
 
     - name: WordPress Plugin Deploy
-      uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+      uses: 10up/action-wordpress-plugin-deploy@2.3.0
       id: deploy
       env:
         SVN_USERNAME: ${{ inputs.username }}
@@ -100,7 +100,7 @@ jobs:
         generate-zip: true
 
     - name: Upload zip
-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: deployed-${{ inputs.plugin }}-${{ inputs.version }}
         path: ${{ steps.deploy.outputs.zip-path }}
@@ -109,7 +109,7 @@ jobs:
 
     - name: Generate build provenance attestation
       if: ${{ inputs.deploy }}
-      uses: johnbillion/action-wordpress-plugin-attestation@53670e9a57dbd5b349467e669b8def15e9fd3ea3 # 0.7.4
+      uses: johnbillion/action-wordpress-plugin-attestation@0.7.4
       with:
         plugin: ${{ inputs.plugin }}
         version: ${{ inputs.version }}
