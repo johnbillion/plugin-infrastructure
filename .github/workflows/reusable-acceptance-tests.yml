@@ -51,7 +51,7 @@ jobs:
         } >> "$GITHUB_ENV"
 
     - name: Install PHP
-      uses: shivammathur/setup-php@2.37.2
+      uses: shivammathur/setup-php@2.40.0
       with:
         php-version: 8.0
         tools: composer:v2
@@ -87,7 +87,7 @@ jobs:
         WP_VERSION: ${{ inputs.wp }}
 
     - name: Setup node
-      uses: actions/setup-node@v7.0.0
+      uses: actions/setup-node@v7.2.0
       with:
         node-version-file: '.nvmrc'
         cache: ${{ inputs.cache && 'npm' || '' }}
@@ -121,7 +121,7 @@ jobs:
 
     - name: Upload test artifacts
       if: failure()
-      uses: actions/upload-artifact@v7.0.1
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: acceptance-wp-${{ inputs.wp }}-php-${{ inputs.php }}
         path: tests/test-results

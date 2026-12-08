@@ -56,7 +56,7 @@ jobs:
 
     - name: Setup node
       if: ${{ inputs.node }}
-      uses: actions/setup-node@v7.0.0
+      uses: actions/setup-node@v7.2.0
       with:
         node-version-file: '.nvmrc'
         package-manager-cache: false
@@ -100,7 +100,7 @@ jobs:
       run: git archive --format=zip --output=build.zip HEAD
 
     - name: Upload zip
-      uses: actions/upload-artifact@v7.0.1
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: build
         path: build.zip

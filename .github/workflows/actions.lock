@@ -5,24 +5,24 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/deploy.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.0.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/lint.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/gh-actions-lock@verify/v0.5.1'
     '.github/workflows/reusable-acceptance-tests.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.0.0'
-        - 'actions/upload-artifact@v7.0.1'
-        - 'shivammathur/setup-php@2.37.2'
+        - 'actions/setup-node@v7.2.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'shivammathur/setup-php@2.40.0'
     '.github/workflows/reusable-build.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.0.0'
-        - 'actions/upload-artifact@v7.0.1'
+        - 'actions/setup-node@v7.2.0'
+        - 'actions/upload-artifact@v7.0.2'
     '.github/workflows/reusable-coding-standards.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'shivammathur/setup-php@2.37.2'
+        - 'shivammathur/setup-php@2.40.0'
     '.github/workflows/reusable-deploy-assets.yml':
         - '10up/action-wordpress-plugin-asset-update@2.2.0'
         - 'actions/checkout@v7.0.1'
@@ -30,25 +30,25 @@ workflows:
     '.github/workflows/reusable-deploy-tag.yml':
         - '10up/action-wordpress-plugin-deploy@2.3.0'
         - 'actions/checkout@v7.0.1'
-        - 'actions/upload-artifact@v7.0.1'
+        - 'actions/upload-artifact@v7.0.2'
         - 'johnbillion/action-changelog@1.0.0'
         - 'johnbillion/action-wordpress-plugin-attestation@0.7.4'
     '.github/workflows/reusable-integration-tests.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'shivammathur/setup-php@2.37.2'
+        - 'shivammathur/setup-php@2.40.0'
     '.github/workflows/reusable-milestones.yml': []
     '.github/workflows/reusable-static-analysis.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'shivammathur/setup-php@2.37.2'
+        - 'shivammathur/setup-php@2.40.0'
     '.github/workflows/reusable-verify-distribution.yml':
-        - 'actions/upload-artifact@v7.0.1'
-        - 'johnbillion/plugin-infrastructure@2.9.10'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'johnbillion/plugin-infrastructure@3.0.2'
     '.github/workflows/reusable-workflow-lint.yml':
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.0.1'
-        - 'github/codeql-action@v4.37.8'
+        - 'astral-sh/setup-uv@v10.4.2'
+        - 'github/codeql-action@v4.39.5'
 dependencies:
     '10up/action-wordpress-plugin-asset-update@2.2.0':
         ref: '2.2.0'
@@ -80,9 +80,9 @@ dependencies:
         commit: 'sha1-60a0d83039c74a4aee543508d2ffcb1c3799cdea'
         owner_id: 44036562
         repo_id: 205262760
-    'actions/setup-node@v7.0.0':
-        ref: 'v7.0.0'
-        commit: 'sha1-820762786026740c76f36085b0efc47a31fe5020'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
     'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a':
@@ -90,19 +90,19 @@ dependencies:
         commit: 'sha1-043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
         owner_id: 44036562
         repo_id: 192625955
-    'actions/upload-artifact@v7.0.1':
-        ref: 'v7.0.1'
-        commit: 'sha1-043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
+    'actions/upload-artifact@v7.0.2':
+        ref: 'v7.0.2'
+        commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'astral-sh/setup-uv@v10.0.1':
-        ref: 'v10.0.1'
-        commit: 'sha1-20cfd1bf945f4377ade1205e4dbc17946fc9a30d'
+    'astral-sh/setup-uv@v10.4.2':
+        ref: 'v10.4.2'
+        commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
-    'github/codeql-action@v4.37.8':
-        ref: 'v4.37.8'
-        commit: 'sha1-db488ddef3bf6cb639b32c2e9a7c0a7ea8271d28'
+    'github/codeql-action@v4.39.5':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
     'github/gh-actions-lock@verify/v0.5.1':
@@ -125,13 +125,13 @@ dependencies:
         uses:
             - 'actions/attest@59d89421af93a897026c735860bf21b6eb4f7b26'
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
-    'johnbillion/plugin-infrastructure@2.9.10':
-        ref: '2.9.10'
-        commit: 'sha1-3f01860b21eeba1cce71c5af2829266e89e99680'
+    'johnbillion/plugin-infrastructure@3.0.2':
+        ref: '3.0.2'
+        commit: 'sha1-259b675951b9fb746e79c98130f9ea458a8cb539'
         owner_id: 208434
         repo_id: 615843255
-    'shivammathur/setup-php@2.37.2':
-        ref: '2.37.2'
-        commit: 'sha1-f3e473d116dcccaddc5834248c87452386958240'
+    'shivammathur/setup-php@2.40.0':
+        ref: '2.40.0'
+        commit: 'sha1-eb7c497e18156a6bbabfef1d3a82760b9eda3962'
         owner_id: 1571086
         repo_id: 206578964

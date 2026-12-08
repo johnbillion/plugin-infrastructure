@@ -22,7 +22,7 @@ jobs:
     permissions: {}
     steps:
       - name: Fetch plugin from WordPress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@2.9.10
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@3.0.2
         with:
           url: "https://downloads.wordpress.org/plugin/${{ inputs.plugin }}.zip"
           output: "${{ inputs.plugin }}.zip"
@@ -46,7 +46,7 @@ jobs:
 
       - name: Save plugin as artifact
         if: failure()
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: "${{ inputs.plugin }}-wordpress-org"
           path: "${{ inputs.plugin }}.zip"
@@ -60,7 +60,7 @@ jobs:
       contents: read
     steps:
       - name: Fetch plugin info from WordPress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@2.9.10
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@3.0.2
         with:
           url: "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=${{ inputs.plugin }}"
           output: plugin-info.json
@@ -146,7 +146,7 @@ jobs:
 
       - name: Save plugin info as artifact
         if: failure()
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: plugin-info.json
           path: plugin-info.json

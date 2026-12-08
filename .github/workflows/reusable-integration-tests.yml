@@ -47,7 +47,7 @@ jobs:
         } >> "$GITHUB_ENV"
 
     - name: Install PHP
-      uses: shivammathur/setup-php@2.37.2
+      uses: shivammathur/setup-php@2.40.0
       with:
         php-version: ${{ inputs.php }}
         tools: composer:v2
