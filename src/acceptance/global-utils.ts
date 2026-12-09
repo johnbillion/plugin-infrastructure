@@ -59,4 +59,26 @@ export class GlobalUtils {
 
 		return currentVersion >= minVersion;
 	}
+
+	/**
+	 * Create a user with the specified username, role, and optional custom data. The password is "password".
+	 */
+	createUser( username: string, role: string, customData: { email?: string; name?: string; locale?: string } = {} ): void {
+		const email = customData.email || `${username}@example.com`;
+		const displayName = customData.name || username;
+
+		this.runWPCLICommand( `user create ${username} ${email} --role=${role} --display_name="${displayName}" --user_pass=password` );
+
+		if ( customData.locale ) {
+			this.runWPCLICommand( `user meta update ${username} locale ${customData.locale}` );
+		}
+	}
+
+	getUserIdByUsername( username: string ): number {
+		return parseInt( this.runWPCLICommand( `user get ${username} --field=ID` ), 10 );
+	}
+
+	getUserDisplayName( username: string ): string {
+		return this.runWPCLICommand( `user get ${username} --field=display_name` );
+	}
 }
