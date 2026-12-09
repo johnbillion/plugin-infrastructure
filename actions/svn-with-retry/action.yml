@@ -17,6 +17,10 @@ runs:
       shell: bash
       run: | #shell
         sudo rm -f /var/lib/man-db/auto-update
+        # Some runner VMs boot with empty apt lists, so only update when the package is missing.
+        if ! apt-cache show subversion >/dev/null 2>&1; then
+          sudo apt-get update
+        fi
         sudo apt-get install -y --no-install-recommends subversion
         svn --version
 
