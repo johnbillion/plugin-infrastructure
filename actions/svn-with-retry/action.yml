@@ -17,9 +17,25 @@ runs:
       shell: bash
       run: | #shell
         sudo rm -f /var/lib/man-db/auto-update
-        # Some runner VMs boot with empty apt lists, so only update when the package is missing.
+        # Some runner VMs boot without the Ubuntu archive in their apt sources. Log the apt state to help find out why.
         if ! apt-cache show subversion >/dev/null 2>&1; then
+          echo "::warning::The subversion package is not in the apt lists. See the apt diagnostics in the Install Subversion step."
+          echo "::group::apt diagnostics"
+          {
+            cat /etc/os-release
+            ls -la --time-style=full-iso /etc/apt/ /etc/apt/sources.list.d/ /var/lib/apt/lists/
+            for f in /etc/apt/sources.list /etc/apt/sources.list.d/* /etc/apt/apt-mirrors.txt; do
+              echo "--- $f"
+              cat "$f"
+            done
+            apt-cache policy
+            pgrep -a -f 'apt|dpkg|unattended'
+          } 2>&1 || true
+          echo "::endgroup::"
           sudo apt-get update
+          echo "::group::apt policy after update"
+          apt-cache policy 2>&1 || true
+          echo "::endgroup::"
         fi
         sudo apt-get install -y --no-install-recommends subversion
         svn --version
