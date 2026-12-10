@@ -1,6 +1,6 @@
 {
 	"name": "@johnbillion/plugin-infrastructure",
-	"version": "4.0.2",
+	"version": "4.0.3",
 	"description": "Shared utilities for WordPress plugin development",
 	"license": "MIT",
 	"author": "John Blackbourn",
