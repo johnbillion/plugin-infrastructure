@@ -76,9 +76,31 @@ jobs:
               pgrep -a -f 'apt|dpkg|unattended'
             } 2>&1 || true
             echo "::endgroup::"
+            echo "::group::boot logs mentioning apt"
+            {
+              sudo grep -n -iE 'apt|sources|mirror' /var/log/cloud-init.log /var/log/cloud-init-output.log
+              sudo journalctl -b --no-pager -o short-precise | grep -iE 'apt|sources|mirror|provision' | head -300
+            } 2>&1 || true
+            echo "::endgroup::"
+            # If ubuntu.sources fills in after a delay then something is still writing it when the job starts.
+            sleep 10
+            echo "::group::ubuntu.sources after 10 seconds"
+            {
+              ls -la --time-style=full-iso /etc/apt/sources.list.d/
+              cat /etc/apt/sources.list.d/ubuntu.sources
+            } 2>&1 || true
+            echo "::endgroup::"
             sudo apt-get update
             echo "::group::apt policy after update"
             apt-cache policy 2>&1 || true
+            echo "::endgroup::"
+          else
+            # Log a working runner's apt config to compare against failing ones.
+            echo "::group::apt sources"
+            {
+              ls -la --time-style=full-iso /etc/apt/ /etc/apt/sources.list.d/
+              cat /etc/apt/sources.list.d/ubuntu.sources /etc/apt/apt-mirrors.txt
+            } 2>&1 || true
             echo "::endgroup::"
           fi
           sudo apt-get install -y --no-install-recommends subversion
