@@ -107,6 +107,7 @@ Plugins that use this library all use a similar setup in their workflows:
 * Hourly scheduled workflow runs in `verify-distribution.yml`
 	* Uses `reusable-verify-distribution.yml`
 		* Verifies the provenance of the plugin on WordPress.org
+		* Verifies the plugin is open on WordPress.org and its owner matches the expected owner
 		* Verifies the `api.wordpress.org` response for the plugin info
 
 ## Licence

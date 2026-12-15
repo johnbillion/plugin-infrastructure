@@ -9,7 +9,7 @@ on:
         required: true
         type: string
       owner:
-        description: GitHub owner or organisation
+        description: GitHub owner or organisation, which must also be the plugin owner on WordPress.org
         required: true
         type: string
 
@@ -50,6 +50,65 @@ jobs:
         with:
           name: "${{ inputs.plugin }}-wordpress-org"
           path: "${{ inputs.plugin }}.zip"
+          if-no-files-found: ignore
+          archive: false
+
+  wordpress-org-plugin-status:
+    name: WordPress.org Plugin Status
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Fetch plugin post from WordPress.org
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@3.0.2
+        with:
+          url: "https://wordpress.org/plugins/wp-json/wp/v2/plugin?slug=${{ inputs.plugin }}&_embed=author"
+          output: plugin-post.json
+
+      - name: Verify plugin status and owner
+        env:
+          EXPECTED_OWNER: ${{ inputs.owner }}
+        run: | #shell
+          FAILED=false
+
+          echo "Verifying plugin is open"
+          # The endpoint only returns published plugins, so a closed plugin gives an empty array.
+          STATUS=$(jq -r '.[0].status // empty' plugin-post.json)
+          if [ "${STATUS}" != "publish" ]; then
+            echo "  ✗ FAILED: Plugin is not open"
+            echo "    Expected status: publish"
+            echo "    Got: ${STATUS:-none (plugin is closed or does not exist)}"
+            FAILED=true
+          else
+            echo "  ✓ Passed"
+          fi
+          echo ""
+
+          echo "Verifying plugin owner"
+          # The plugin owner is the author of the plugin post.
+          OWNER=$(jq -r '.[0]._embedded.author[0].slug // empty' plugin-post.json)
+          if [ -z "${OWNER}" ]; then
+            echo "  ✗ FAILED: Plugin owner not found"
+            FAILED=true
+          elif [ "${OWNER,,}" != "${EXPECTED_OWNER,,}" ]; then
+            echo "  ✗ FAILED: Owner mismatch"
+            echo "    Expected: ${EXPECTED_OWNER}"
+            echo "    Got: ${OWNER}"
+            FAILED=true
+          else
+            echo "  ✓ Passed"
+          fi
+          echo ""
+
+          if [ "${FAILED}" = true ]; then
+            exit 1
+          fi
+
+      - name: Save plugin post as artifact
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: plugin-post.json
+          path: plugin-post.json
           if-no-files-found: ignore
           archive: false
 
