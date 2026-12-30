@@ -68,6 +68,7 @@ Plugins that use this library all use a similar setup in their workflows:
 * Push to a main branch or pull request, `lint-workflows.yml` fires
 	* Uses `reusable-workflow-lint.yml`
 		* Lints all GitHub Actions workflow files for correctness and security using ActionLint and Zizmor
+		* Runs the version of Zizmor specified in the `zizmor-version` input
 		* Uploads results to GitHub Code Scanning
 
 ## Deployment
